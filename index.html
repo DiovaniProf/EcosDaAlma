@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Jogo da Memória — Ecos da Alma">
+  <meta name="theme-color" content="#000000">
+  <title>Ecos da Alma — Jogo da Memória</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-locked">
+  <main class="app">
+
+    <section id="initialScreen" class="screen initial-screen" aria-labelledby="initialTitle">
+      <div class="initial-panel">
+        <div class="initial-copy">
+          <p class="eyebrow">JOGO DA MEMÓRIA — PARTE 2</p>
+          <h1 id="initialTitle">ECOS<br><span>DA ALMA</span></h1>
+
+          <div class="intro-box">
+            <p>
+              As imagens desta experiência conduzem por temas como verdade, liberdade,
+              saudade, ancestralidade, cuidado, transformação e reencontro. Encontre os
+              dez pares e descubra reflexões pedagógicas sobre consciência, vínculos,
+              dignidade humana e amadurecimento ao longo da vida.
+            </p>
+          </div>
+
+          <div class="summary-grid" aria-label="Resumo do jogo">
+            <article><strong>20</strong><span>cartas</span></article>
+            <article><strong>10</strong><span>pares</span></article>
+            <article><strong>1</strong><span>jornada</span></article>
+          </div>
+        </div>
+
+        <div class="initial-visual">
+          <div class="preview-stack" aria-label="Prévia das imagens do jogo">
+            <figure class="preview-card preview-left">
+              <img id="previewImage1" src="" alt="" width="960" height="540">
+            </figure>
+            <figure class="preview-card preview-center">
+              <img id="previewImage2" src="" alt="" width="960" height="540">
+            </figure>
+            <figure class="preview-card preview-right">
+              <img id="previewImage3" src="" alt="" width="960" height="540">
+            </figure>
+          </div>
+
+          <div id="loadingPanel" class="loading-panel" aria-live="polite">
+            <div class="loading-header">
+              <span id="loadingText">Preparando as imagens...</span>
+              <strong id="loadingPercentage">0%</strong>
+            </div>
+            <div id="loadingTrack" class="loading-track" role="progressbar" aria-label="Carregamento das imagens" aria-valuemin="0" aria-valuemax="21" aria-valuenow="0">
+              <span id="loadingBar"></span>
+            </div>
+            <p id="loadingCounter">0 de 21 recursos preparados</p>
+          </div>
+
+          <div id="fileInformation" class="file-information">
+            <span aria-hidden="true">✦</span>
+            <p>
+              O jogo utiliza <strong>img01.jpg</strong> até <strong>img20.jpg</strong>
+              e <strong>capa.jpg</strong> na mesma pasta dos códigos.
+            </p>
+          </div>
+
+          <button id="startButton" class="primary-button" type="button" hidden disabled>
+            INICIAR JORNADA
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen" aria-labelledby="gameTitle" aria-hidden="true" hidden>
+      <header class="game-header">
+        <div>
+          <p class="eyebrow">ENCONTRE OS DEZ PARES</p>
+          <h2 id="gameTitle">ECOS DA ALMA</h2>
+        </div>
+
+        <div class="header-actions">
+          <button id="restartButton" class="secondary-button" type="button">↻ Reiniciar</button>
+          <button id="homeButton" class="secondary-button" type="button">⌂ Tela inicial</button>
+        </div>
+      </header>
+
+      <section class="status-grid" aria-label="Informações da partida">
+        <article class="status-card">
+          <span>Jogadas</span>
+          <strong id="movesCounter">0</strong>
+        </article>
+        <article class="status-card">
+          <span>Tempo</span>
+          <strong id="timer">00:00</strong>
+        </article>
+        <article class="status-card">
+          <span>Pares encontrados</span>
+          <strong><span id="pairsCounter">0</span>/10</strong>
+        </article>
+        <article class="status-card progress-card">
+          <span>Progresso</span>
+          <div id="pairsProgress" class="progress-track" role="progressbar" aria-label="Pares encontrados" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+            <div id="pairsProgressBar" class="progress-bar"></div>
+          </div>
+        </article>
+      </section>
+
+      <p id="gameInstruction" class="game-instruction" aria-live="polite">
+        Selecione duas cartas para encontrar uma combinação.
+      </p>
+
+      <section id="memoryGrid" class="memory-grid" aria-label="Tabuleiro do jogo da memória"></section>
+
+      <section id="completionPanel" class="completion-panel" hidden>
+        <div>
+          <p class="eyebrow">JORNADA CONCLUÍDA</p>
+          <h3>Todos os pares foram encontrados.</h3>
+          <p>
+            Acesse os significados para conhecer as mensagens pedagógicas
+            representadas em cada par.
+          </p>
+        </div>
+
+        <button id="accessMeaningButton" class="light-button" type="button">
+          ACESSAR SIGNIFICADOS
+        </button>
+      </section>
+    </section>
+
+    <section id="meaningScreen" class="screen meaning-screen" aria-labelledby="meaningTitle" aria-hidden="true" hidden>
+      <header class="meaning-header">
+        <div>
+          <p class="eyebrow">SIGNIFICADOS PEDAGÓGICOS</p>
+          <h2 id="meaningTitle">VERDADE, MEMÓRIA E TRANSFORMAÇÃO</h2>
+          <p class="meaning-introduction">
+            Cada dupla de imagens apresenta uma reflexão sobre liberdade,
+            consciência, saudade, ancestralidade, cuidado, transformação,
+            esperança e reencontro humano.
+          </p>
+        </div>
+
+        <div class="header-actions">
+          <button id="backToGameButton" class="secondary-button" type="button">← Voltar ao jogo</button>
+          <button id="meaningHomeButton" class="secondary-button" type="button">⌂ Tela inicial</button>
+        </div>
+      </header>
+
+      <section id="meaningGrid" class="meaning-grid" aria-label="Significados dos pares"></section>
+
+      <footer class="meaning-footer">
+        <button id="meaningPlayAgainButton" class="primary-button" type="button">
+          JOGAR NOVAMENTE
+        </button>
+      </footer>
+    </section>
+  </main>
+
+  <div id="resultModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle" aria-hidden="true" hidden>
+    <div id="modalOverlay" class="modal-overlay"></div>
+
+    <div class="modal-card">
+      <div class="result-icon" aria-hidden="true">✦</div>
+      <p class="eyebrow">JORNADA CONCLUÍDA</p>
+      <h2 id="resultTitle">Muito bem!</h2>
+      <p class="result-text">Você encontrou todos os pares de Ecos da Alma.</p>
+
+      <div class="result-data">
+        <article>
+          <span>Jogadas</span>
+          <strong id="finalMoves">0</strong>
+        </article>
+        <article>
+          <span>Tempo</span>
+          <strong id="finalTime">00:00</strong>
+        </article>
+      </div>
+
+      <div class="modal-actions">
+        <button id="modalMeaningButton" class="light-button" type="button">ACESSAR SIGNIFICADOS</button>
+        <button id="playAgainButton" class="primary-button" type="button">JOGAR NOVAMENTE</button>
+        <button id="modalHomeButton" class="secondary-button" type="button">VOLTAR À TELA INICIAL</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
